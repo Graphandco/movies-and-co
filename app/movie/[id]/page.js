@@ -169,7 +169,10 @@ export default async function MoviePage({ params }) {
                               <Users className="h-5 w-5 mr-2" />
                               Réalisateur
                            </h3>
-                           <div className="flex items-center space-x-4">
+                           <Link
+                              href={`/person/${director.id}`}
+                              className="flex items-center space-x-4 p-2 rounded-lg hover:bg-muted/50 transition-colors"
+                           >
                               {director.profile_path && (
                                  <img
                                     src={`https://image.tmdb.org/t/p/w185${director.profile_path}`}
@@ -178,12 +181,14 @@ export default async function MoviePage({ params }) {
                                  />
                               )}
                               <div>
-                                 <p className="font-medium">{director.name}</p>
+                                 <p className="font-medium hover:text-primary">
+                                    {director.name}
+                                 </p>
                                  <p className="text-sm text-muted-foreground">
                                     Réalisateur
                                  </p>
                               </div>
-                           </div>
+                           </Link>
                         </CardContent>
                      </Card>
                   )}
@@ -198,9 +203,10 @@ export default async function MoviePage({ params }) {
                            </h3>
                            <div className="space-y-3 max-h-64 overflow-y-auto">
                               {cast.map((actor) => (
-                                 <div
+                                 <Link
                                     key={actor.id}
-                                    className="flex items-center space-x-3"
+                                    href={`/person/${actor.id}`}
+                                    className="flex items-center space-x-3 p-2 rounded-lg hover:bg-muted/50 transition-colors"
                                  >
                                     {actor.profile_path ? (
                                        <img
@@ -214,14 +220,14 @@ export default async function MoviePage({ params }) {
                                        </div>
                                     )}
                                     <div className="min-w-0 flex-1">
-                                       <p className="font-medium text-sm truncate">
+                                       <p className="font-medium text-sm truncate hover:text-primary">
                                           {actor.name}
                                        </p>
                                        <p className="text-xs text-muted-foreground truncate">
                                           {actor.character}
                                        </p>
                                     </div>
-                                 </div>
+                                 </Link>
                               ))}
                            </div>
                         </CardContent>
