@@ -1,5 +1,5 @@
 import { getUserFavorites } from '@/app/actions/movies'
-import MovieCard from '@/components/MovieCard'
+import MovieGrid from '@/components/MovieGrid'
 import { Heart } from 'lucide-react'
 
 export default async function FavoritesPage() {
@@ -26,24 +26,18 @@ export default async function FavoritesPage() {
             {favorites.length} film{favorites.length > 1 ? 's' : ''} et série{favorites.length > 1 ? 's' : ''} dans vos favoris
           </p>
           
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-            {favorites.map((favorite) => (
-              <MovieCard 
-                key={favorite.movie_id} 
-                movie={{
-                  id: favorite.movie_id,
-                  title: favorite.movie_title,
-                  name: favorite.movie_title,
-                  poster_path: favorite.movie_poster,
-                  overview: favorite.movie_overview,
-                  release_date: favorite.movie_release_date,
-                  first_air_date: favorite.movie_release_date,
-                  media_type: favorite.movie_type
-                }}
-                userMovieData={favorite}
-              />
-            ))}
-          </div>
+          <MovieGrid 
+            movies={favorites.map((favorite) => ({
+              id: favorite.movie_id,
+              title: favorite.movie_title,
+              name: favorite.movie_title,
+              poster_path: favorite.movie_poster,
+              overview: favorite.movie_overview,
+              release_date: favorite.movie_release_date,
+              first_air_date: favorite.movie_release_date,
+              media_type: favorite.movie_type
+            }))}
+          />
         </>
       )}
     </div>

@@ -1,5 +1,5 @@
 import { getUserWatched } from '@/app/actions/movies'
-import MovieCard from '@/components/MovieCard'
+import MovieGrid from '@/components/MovieGrid'
 import { Eye } from 'lucide-react'
 
 export default async function WatchedPage() {
@@ -26,24 +26,18 @@ export default async function WatchedPage() {
             {watched.length} film{watched.length > 1 ? 's' : ''} et série{watched.length > 1 ? 's' : ''} vus
           </p>
           
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-            {watched.map((movie) => (
-              <MovieCard 
-                key={movie.movie_id} 
-                movie={{
-                  id: movie.movie_id,
-                  title: movie.movie_title,
-                  name: movie.movie_title,
-                  poster_path: movie.movie_poster,
-                  overview: movie.movie_overview,
-                  release_date: movie.movie_release_date,
-                  first_air_date: movie.movie_release_date,
-                  media_type: movie.movie_type
-                }}
-                userMovieData={movie}
-              />
-            ))}
-          </div>
+          <MovieGrid 
+            movies={watched.map((movie) => ({
+              id: movie.movie_id,
+              title: movie.movie_title,
+              name: movie.movie_title,
+              poster_path: movie.movie_poster,
+              overview: movie.movie_overview,
+              release_date: movie.movie_release_date,
+              first_air_date: movie.movie_release_date,
+              media_type: movie.movie_type
+            }))}
+          />
         </>
       )}
     </div>

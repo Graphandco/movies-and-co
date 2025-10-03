@@ -24,6 +24,7 @@ export default function RootLayout({ children }) {
       <html lang="fr">
          <body
             className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+            suppressHydrationWarning={true}
          >
             <AuthProvider>
                <Header />

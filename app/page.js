@@ -2,12 +2,12 @@
 
 import { useState, useEffect } from "react";
 import { tmdbApi } from "@/lib/tmdb";
-import MovieCard from "@/components/MovieCard";
+import MovieGrid from "@/components/MovieGrid";
 import SearchBar from "@/components/SearchBar";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Film, Tv, TrendingUp } from "lucide-react";
+import { Film, Tv, Calendar } from "lucide-react";
 
 export default function Home() {
    const { user } = useAuth();
@@ -22,15 +22,15 @@ export default function Home() {
    useEffect(() => {
       const fetchInitialData = async () => {
          try {
-            const [popular, tvShows, trending] = await Promise.all([
+            const [popular, tvShows, nowPlaying] = await Promise.all([
                tmdbApi.getPopularMovies(),
                tmdbApi.getPopularTVShows(),
-               tmdbApi.getTrendingAll("week"), // Utilise les tendances au lieu de "now playing"
+               tmdbApi.getNowPlayingMovies(), // Dernières sorties au cinéma
             ]);
 
             setPopularMovies(popular.results || []);
             setPopularTVShows(tvShows.results || []);
-            setNowPlayingMovies(trending.results || []); // Renommage pour réutiliser la variable
+            setNowPlayingMovies(nowPlaying.results || []);
          } catch (error) {
             console.error("Error fetching initial data:", error);
          } finally {
@@ -99,16 +99,9 @@ export default function Home() {
                   <div className="flex justify-center py-8">
                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
                   </div>
-               ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-                     {searchResults.map((item) => (
-                        <MovieCard
-                           key={`${item.media_type}-${item.id}`}
-                           movie={item}
-                        />
-                     ))}
-                  </div>
-               )}
+                ) : (
+                   <MovieGrid movies={searchResults} />
+                )}
             </section>
          )}
 
@@ -124,8 +117,8 @@ export default function Home() {
                      value="trending"
                      className="flex items-center space-x-2"
                   >
-                     <TrendingUp className="h-4 w-4" />
-                     <span>Tendances</span>
+                     <Calendar className="h-4 w-4" />
+                     <span>Dernières sorties</span>
                   </TabsTrigger>
                   <TabsTrigger
                      value="movies"
@@ -146,16 +139,9 @@ export default function Home() {
                <TabsContent value="trending">
                   <section className="mb-12">
                      <h2 className="text-2xl font-bold mb-6">
-                        Tendances de la semaine
+                        Dernières sorties au cinéma
                      </h2>
-                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-                        {nowPlayingMovies.slice(0, 12).map((movie) => (
-                           <MovieCard
-                              key={`${movie.media_type}-${movie.id}`}
-                              movie={movie}
-                           />
-                        ))}
-                     </div>
+                     <MovieGrid movies={nowPlayingMovies.slice(0, 12)} />
                   </section>
                </TabsContent>
 
@@ -164,11 +150,7 @@ export default function Home() {
                      <h2 className="text-2xl font-bold mb-6">
                         Films populaires
                      </h2>
-                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-                        {popularMovies.slice(0, 18).map((movie) => (
-                           <MovieCard key={movie.id} movie={movie} />
-                        ))}
-                     </div>
+                     <MovieGrid movies={popularMovies.slice(0, 18)} />
                   </section>
                </TabsContent>
 
@@ -177,11 +159,7 @@ export default function Home() {
                      <h2 className="text-2xl font-bold mb-6">
                         Séries populaires
                      </h2>
-                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-                        {popularTVShows.slice(0, 18).map((show) => (
-                           <MovieCard key={show.id} movie={show} />
-                        ))}
-                     </div>
+                     <MovieGrid movies={popularTVShows.slice(0, 18)} />
                   </section>
                </TabsContent>
             </Tabs>
