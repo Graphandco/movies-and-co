@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 import Header from "@/components/Header";
 import DebugAuth from "@/components/DebugAuth";
 
@@ -26,11 +27,13 @@ export default function RootLayout({ children }) {
             className={`${geistSans.variable} ${geistMono.variable} antialiased`}
             suppressHydrationWarning={true}
          >
-            <AuthProvider>
-               <Header />
-               <main className="min-h-screen">{children}</main>
-               {/* <DebugAuth /> */}
-            </AuthProvider>
+            <ThemeProvider>
+               <AuthProvider>
+                  <Header />
+                  <main className="min-h-screen">{children}</main>
+                  {/* <DebugAuth /> */}
+               </AuthProvider>
+            </ThemeProvider>
          </body>
       </html>
    );

@@ -57,7 +57,7 @@ export default async function MoviePage({ params }) {
             {/* Hero Section avec backdrop */}
             {backdropUrl && (
                <div
-                  className="relative h-96 bg-cover bg-center"
+                  className="relative h-96 bg-cover"
                   style={{ backgroundImage: `url(${backdropUrl})` }}
                >
                   <div className="absolute inset-0 bg-black/60" />

@@ -173,7 +173,7 @@ export default async function PersonPage({ params }) {
 
                   {/* Informations principales */}
                   <div className="lg:col-span-2 space-y-6">
-                     <div>
+                     <div className="space-y-6">
                         <h1 className="text-4xl font-bold mb-4">
                            {person.name}
                         </h1>

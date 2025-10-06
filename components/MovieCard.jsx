@@ -130,17 +130,6 @@ export default function MovieCard({
                         {movie.vote_average.toFixed(1)}
                      </Badge>
                   )}
-
-                  <Badge variant="outline" className="text-xs capitalize">
-                     {mediaType === "tv" ? "Série" : "Film"}
-                  </Badge>
-
-                  {isWatched && (
-                     <Badge className="text-xs bg-green-600">
-                        <Eye className="h-3 w-3 mr-1" />
-                        Vu
-                     </Badge>
-                  )}
                </div>
             </div>
          </Link>
@@ -177,9 +166,7 @@ export default function MovieCard({
                   >
                      <Heart
                         className={`h-4 w-4 ${
-                           isFavorite
-                              ? "fill-red-500 text-red-500"
-                              : "text-muted-foreground"
+                           isFavorite ? "text-red-500" : "text-muted-foreground"
                         }`}
                      />
                   </Button>
@@ -194,7 +181,7 @@ export default function MovieCard({
                      <Eye
                         className={`h-4 w-4 ${
                            isWatched
-                              ? "fill-green-500 text-green-500"
+                              ? "text-green-500"
                               : "text-muted-foreground"
                         }`}
                      />
@@ -211,7 +198,7 @@ export default function MovieCard({
                         <Clock
                            className={`h-4 w-4 ${
                               isInWatchlist
-                                 ? "fill-blue-500 text-blue-500"
+                                 ? "text-blue-500"
                                  : "text-muted-foreground"
                            }`}
                         />
